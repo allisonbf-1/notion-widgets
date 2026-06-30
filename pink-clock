@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2x2 Pink Clock</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f9f9f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .clock-container {
+            width: 2in;
+            height: 2in;
+            background-color: #FFD1DC; /* Light baby pink */
+            border: 6px solid #FF85A2; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+            padding: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .time-display {
+            font-size: 26px; 
+            font-weight: bold;
+            color: #000000;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+
+        .ampm-display {
+            font-size: 11px;
+            font-weight: bold;
+            color: #FF85A2;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        .date-display {
+            font-size: 10px;
+            color: #333;
+            margin-top: 6px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-container" onclick="toggleFormat()">
+        <div class="time-display" id="clock">00:00</div>
+        <div class="ampm-display" id="ampm">AM</div>
+        <div class="date-display" id="date">JAN 01</div>
+    </div>
+
+    <script>
+        let is24Hour = false;
+
+        function toggleFormat() {
+            is24Hour = !is24Hour;
+            updateClock();
+        }
+
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            let ampm = '';
+
+            if (!is24Hour) {
+                ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12;
+                hours = hours ? hours : 12; // The hour '0' should be '12'
+            } else {
+                ampm = '24H MODE';
+            }
+
+            hours = String(hours).padStart(2, '0');
+            
+            document.getElementById('clock').textContent = `${hours}:${minutes}`;
+            document.getElementById('ampm').textContent = ampm;
+
+            const options = { month: 'short', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
